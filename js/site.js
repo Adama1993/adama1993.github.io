@@ -1,4 +1,5 @@
-// Map: show what was done in the chosen country
+// Map (Experience page): show what was done in the chosen country
+if (document.querySelector('.geo')) {
 const places = JSON.parse(document.getElementById('places').textContent);
 const byId = id => document.getElementById(id);
 function show(code) {
@@ -19,7 +20,7 @@ function show(code) {
 }
 let current = 'bf';
 const pick = code => { if (code && current !== code) show(current = code); };
-let touched = 0; // time of the last tap on the map
+let touched = -1000; // time of the last tap on the map
 const afterTap = () => performance.now() - touched < 700;
 document.querySelectorAll('[data-go]').forEach(el => {
   const onMap = !!el.closest('.geo');
@@ -38,8 +39,9 @@ map.addEventListener('pointerup', e => {
   }).sort((a, b) => a.d - b.d)[0];
   pick(near.d <= 28 ? near.code : e.target.dataset.go);
 });
+}
 
-// Papers: filter by theme
+// Papers (Research page): filter by theme
 const papers = [...document.querySelectorAll('.paper')];
 const buttons = [...document.querySelectorAll('.f')];
 buttons.forEach(button => button.addEventListener('click', () => {
