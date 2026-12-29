@@ -48,5 +48,9 @@ buttons.forEach(button => button.addEventListener('click', () => {
   const theme = button.dataset.theme;
   buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
   papers.forEach(p => { p.hidden = theme !== 'All' && p.dataset.theme !== theme; p.classList.remove('last'); });
-  papers.filter(p => !p.hidden).at(-1)?.classList.add('last');
+  document.querySelectorAll('.group').forEach(group => {
+    const shown = [...group.querySelectorAll('.paper')].filter(p => !p.hidden);
+    group.hidden = !shown.length;
+    shown.at(-1)?.classList.add('last');
+  });
 }));
